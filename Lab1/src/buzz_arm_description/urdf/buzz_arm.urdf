@@ -603,4 +603,10 @@
     <parent link="base_link" />
     <child link="floor" />
   </joint>
+  <link name="tool0"/>
+  <joint name="Link_5_to_tool0" type="fixed">
+    <origin xyz="0 0 0.082" rpy="0 0 0" />
+    <parent link="Link_5" />
+    <child link="tool0" />
+  </joint>
 </robot>
