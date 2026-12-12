@@ -1,0 +1,29 @@
+[INFO] [1797103130.433338078] [plan_benchmark]: Goal: {'Revolute_1': 0.0, 'Revolute_2': 2.6, 'Revolute_3': 1.55334, 'Revolute_4': 1.58825, 'Revolute_5': 1.50098}
+RRTConnect   trial  1  success=1  plan=0.025s  points=13  duration=1.183s  length=2.0409 rad
+RRTConnect   trial  2  success=1  plan=0.0269s  points=13  duration=1.158s  length=2.1732 rad
+RRTConnect   trial  3  success=1  plan=0.0182s  points=16  duration=1.436s  length=2.4908 rad
+RRTConnect   trial  4  success=1  plan=0.0105s  points=14  duration=1.258s  length=2.1823 rad
+RRTConnect   trial  5  success=1  plan=0.0091s  points=16  duration=1.479s  length=2.3456 rad
+RRT          trial  1  success=1  plan=0.2715s  points=15  duration=1.395s  length=2.3871 rad
+RRT          trial  2  success=1  plan=0.5103s  points=16  duration=1.475s  length=2.2513 rad
+RRT          trial  3  success=1  plan=0.1854s  points=14  duration=1.267s  length=2.2899 rad
+RRT          trial  4  success=1  plan=0.0742s  points=13  duration=1.198s  length=2.0075 rad
+RRT          trial  5  success=1  plan=0.0889s  points=14  duration=1.264s  length=2.6059 rad
+RRTstar      trial  1  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRTstar      trial  2  success=1  plan=2.0049s  points=14  duration=1.241s  length=2.1983 rad
+RRTstar      trial  3  success=1  plan=2.0074s  points=14  duration=1.299s  length=2.0337 rad
+RRTstar      trial  4  success=1  plan=2.0055s  points=14  duration=1.236s  length=2.383 rad
+RRTstar      trial  5  success=0  plan=0.0s  points=0  duration=s  length= rad
+PRM          trial  1  success=1  plan=0.1598s  points=13  duration=1.155s  length=1.8714 rad
+PRM          trial  2  success=1  plan=0.0474s  points=17  duration=1.596s  length=3.1562 rad
+PRM          trial  3  success=1  plan=0.0324s  points=17  duration=1.517s  length=3.7635 rad
+PRM          trial  4  success=1  plan=0.0191s  points=17  duration=1.53s  length=2.5393 rad
+PRM          trial  5  success=1  plan=0.0868s  points=14  duration=1.225s  length=2.5972 rad
+
+Summary (successful trials only):
+  RRTConnect   5/5 succeeded  planning 0.018 +/- 0.008 s  path length 2.247 rad  duration 1.30 s
+  RRT          5/5 succeeded  planning 0.226 +/- 0.178 s  path length 2.308 rad  duration 1.32 s
+  RRTstar      3/5 succeeded  planning 2.006 +/- 0.001 s  path length 2.205 rad  duration 1.26 s
+  PRM          5/5 succeeded  planning 0.069 +/- 0.057 s  path length 2.786 rad  duration 1.40 s
+
+Appended 20 rows to results.csv

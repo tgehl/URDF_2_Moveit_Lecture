@@ -1,0 +1,29 @@
+[INFO] [1797103145.693312364] [plan_benchmark]: Goal: {'Revolute_1': 0.0, 'Revolute_2': 2.6, 'Revolute_3': 1.55334, 'Revolute_4': 1.58825, 'Revolute_5': 1.50098}
+RRTConnect   trial  1  success=1  plan=0.0324s  points=15  duration=1.383s  length=2.0747 rad
+RRTConnect   trial  2  success=1  plan=0.0368s  points=14  duration=1.259s  length=2.0159 rad
+RRTConnect   trial  3  success=1  plan=0.0422s  points=17  duration=1.596s  length=2.765 rad
+RRTConnect   trial  4  success=1  plan=0.0368s  points=13  duration=1.199s  length=2.2894 rad
+RRTConnect   trial  5  success=1  plan=0.0109s  points=15  duration=1.377s  length=2.0933 rad
+RRT          trial  1  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRT          trial  2  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRT          trial  3  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRT          trial  4  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRT          trial  5  success=1  plan=0.2184s  points=15  duration=1.375s  length=2.2924 rad
+RRTstar      trial  1  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRTstar      trial  2  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRTstar      trial  3  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRTstar      trial  4  success=0  plan=0.0s  points=0  duration=s  length= rad
+RRTstar      trial  5  success=0  plan=0.0s  points=0  duration=s  length= rad
+PRM          trial  1  success=1  plan=0.059s  points=17  duration=1.565s  length=3.3821 rad
+PRM          trial  2  success=1  plan=0.0661s  points=15  duration=1.364s  length=2.5379 rad
+PRM          trial  3  success=1  plan=0.137s  points=16  duration=1.475s  length=2.3941 rad
+PRM          trial  4  success=1  plan=0.0423s  points=18  duration=1.621s  length=3.9172 rad
+PRM          trial  5  success=1  plan=0.0583s  points=16  duration=1.494s  length=2.9681 rad
+
+Summary (successful trials only):
+  RRTConnect   5/5 succeeded  planning 0.032 +/- 0.012 s  path length 2.248 rad  duration 1.36 s
+  RRT          1/5 succeeded  planning 0.218 +/- 0.000 s  path length 2.292 rad  duration 1.38 s
+  RRTstar      0/5 succeeded
+  PRM          5/5 succeeded  planning 0.073 +/- 0.037 s  path length 3.040 rad  duration 1.50 s
+
+Appended 20 rows to results_bar_0.2s.csv

@@ -26,6 +26,13 @@
         <joint name="Revolute_4" value="1.58825"/>
         <joint name="Revolute_5" value="1.50098"/>
     </group_state>
+    <group_state name="reach_low" group="arm">
+        <joint name="Revolute_1" value="0.0"/>
+        <joint name="Revolute_2" value="2.6"/>
+        <joint name="Revolute_3" value="1.55334"/>
+        <joint name="Revolute_4" value="1.58825"/>
+        <joint name="Revolute_5" value="1.50098"/>
+    </group_state>
     <group_state name="open" group="gripper">
         <joint name="Revolute_RFinger" value="0"/>
     </group_state>
