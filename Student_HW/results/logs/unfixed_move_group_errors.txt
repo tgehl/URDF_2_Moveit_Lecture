@@ -1,0 +1,7 @@
+[move_group-8] [ERROR] [1797185257.549225066] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_3'.
+[move_group-8] [ERROR] [1797185259.742166511] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_1'.
+[move_group-8] [ERROR] [1797185267.519114133] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_3'.
+[move_group-8] [ERROR] [1797185270.568969191] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_1'.
+[move_group-8] [ERROR] [1797185270.599094882] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_1'.
+[move_group-8] [ERROR] [1797185279.551851067] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_3'.
+[move_group-8] [ERROR] [1797185281.726386277] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.01 at joint 'Revolute_1'.

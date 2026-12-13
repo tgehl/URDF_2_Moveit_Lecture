@@ -1,0 +1,13 @@
+tool0 position (0.082, 0.284, 0.120) in base_link: 28.9 cm out from the base axis, azimuth 100 deg
+collision checking ON; 8 rolls per direction
+
+direction        result     example joint values
+radial out       OK         {'Revolute_1': 1.228, 'Revolute_2': 2.109, 'Revolute_3': 3.041, 'Revolute_4': 1.133, 'Revolute_5': 3.142}
+radial, 20 down  OK         {'Revolute_1': 1.228, 'Revolute_2': 2.104, 'Revolute_3': 2.536, 'Revolute_4': 1.992, 'Revolute_5': 3.142}
+radial, 45 down  no         NO_IK_SOLUTION for every roll
+radial, 20 up    OK         {'Revolute_1': 1.228, 'Revolute_2': 2.519, 'Revolute_3': 2.944, 'Revolute_4': 0.471, 'Revolute_5': 3.142}
+down             no         NO_IK_SOLUTION for every roll
+up               no         NO_IK_SOLUTION for every roll
+radial in        no         NO_IK_SOLUTION for every roll
+tangent          no         NO_IK_SOLUTION for every roll
+45 off radial    no         NO_IK_SOLUTION for every roll

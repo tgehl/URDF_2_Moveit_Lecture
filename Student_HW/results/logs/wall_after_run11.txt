@@ -1,0 +1,29 @@
+[ 1/13] arm: home
+        ok  length=0.0181 rad  duration=0.08 s  points=2  plan=0.00 s
+[ 2/13] gripper: open
+        ok  length=0.0016 rad  duration=0.03 s  points=2  plan=0.00 s
+[ 3/13] arm: pick_hover
+        ok  length=1.4013 rad  duration=0.62 s  points=8  plan=0.00 s
+[ 4/13] arm: pick_grasp
+        ok  length=1.7315 rad  duration=0.75 s  points=9  plan=0.00 s
+[ 5/13] gripper: grab
+        ok  length=0.0404 rad  duration=0.13 s  points=3  plan=0.00 s
+[ 6/13] attach
+        Gazebo: block welded to the palm
+        planner: block attached to tool0
+[ 7/13] arm: pick_hover
+        ok  length=1.7197 rad  duration=0.75 s  points=9  plan=0.00 s
+[ 8/13] arm: place_hover
+        ok  length=2.4715 rad  duration=1.29 s  points=14  plan=0.00 s
+[ 9/13] arm: place_grasp
+        ok  length=1.7389 rad  duration=0.75 s  points=9  plan=0.00 s
+[10/13] detach
+        Gazebo: block released
+        planner: block detached and forgotten
+[11/13] gripper: open
+        ok  length=0.0389 rad  duration=0.12 s  points=3  plan=0.00 s
+[12/13] arm: retreat
+        ok  length=1.9844 rad  duration=0.81 s  points=10  plan=0.00 s
+[13/13] arm: home
+        ok  length=1.9000 rad  duration=0.70 s  points=9  plan=0.00 s
+done

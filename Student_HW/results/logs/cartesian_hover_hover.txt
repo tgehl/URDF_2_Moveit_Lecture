@@ -1,0 +1,11 @@
+tool0 at pick_hover: (0.289, 0.091, 0.250)
+tool0 at place_hover:  (0.102, 0.177, 0.250)
+straight line: 20.6 cm
+
+1. Cartesian path pick_hover -> place_hover (step 0.5 cm)
+   fraction achieved: 0.00  (0.0 of 20.6 cm, 1 waypoints, 0.000 rad of joint motion)
+   stopped with tool0 at (0.289, 0.091, 0.250): no IK solution for the next step, or the arm would be in collision there (move_group's terminal says which)
+
+2. Joint-space plan pick_hover -> place_hover (RRTConnect)
+   found: 8 waypoints, 1.219 rad of joint motion
+   tool0 strays up to 3.0 cm from the straight line

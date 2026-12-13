@@ -1,0 +1,13 @@
+Gazebo
+  OK   world 'buzz_world': 1 server(s) publishing
+  OK   block at (0.390, 0.150, 0.075), upright on its spot
+ROS
+  !!   controller_manager nodes: 0
+  !!   move_group node missing
+  OK   buzz_arm_controller: active
+  OK   gripper_controller: active
+  OK   joint_state_broadcaster: active
+  OK   /move_action server answering
+
+2 problem(s). Fix them before running anything else.
+[ros2run]: Process exited with failure 1

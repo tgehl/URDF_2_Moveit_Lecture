@@ -29,6 +29,7 @@ failure is in the move_group terminal.
 """
 
 import argparse
+import math
 import sys
 import time
 
@@ -56,6 +57,13 @@ STEPS = [
     "arm: home",
 ]
 
+# Longest time to wait for the arm to come to rest before a step, in seconds.
+SETTLE_TIMEOUT = 10.0
+
+# An arm joint resting further than this from its goal, in radians, did not
+# get there: something is in the way. Planner goal tolerance is 0.01.
+ARRIVAL_TOLERANCE = 0.05
+
 GROUPS = {"arm": "buzz_arm", "gripper": "gripper"}
 
 # The block as Gazebo spawns it (buzz_arm_sim/worlds/table.sdf): centre in
@@ -64,6 +72,12 @@ GROUPS = {"arm": "buzz_arm", "gripper": "gripper"}
 BLOCK_ID = "block"
 BLOCK_XYZ = (0.39, 0.15, 0.075)
 BLOCK_SIZE = (0.04, 0.04, 0.15)
+
+# Extra width on each side of the planner's copy of the block, metres. The
+# arm trails its command by up to about 0.045 rad, so the real block cuts
+# corners by about a centimetre. Without a margin it sometimes hits the wall
+# on a path the planner had cleared.
+CARRY_MARGIN = 0.015
 
 # The planner attaches the box to this link. Gazebo welds it to Link_5;
 # tool0 is a fixed frame on Link_5, so for collision checking they are the
@@ -99,6 +113,16 @@ class PickPlace(Benchmark):
             traj = result.planned_trajectory
             print(f"        ok  length={path_length(traj):.4f} rad  duration={trajectory_duration(traj):.2f} s  "
                   f"points={len(traj.joint_trajectory.points)}  plan={result.planning_time:.2f} s")
+            # The controller reports success when the trajectory time is up, even
+            # if the arm is pressed against something. The gripper is exempt: it
+            # is supposed to stop on the block.
+            if group == GROUPS["arm"]:
+                self.wait_until_still(timeout=SETTLE_TIMEOUT)
+                actual = dict(zip(self._joint_state.name, self._joint_state.position)) if self._joint_state else {}
+                joint, error = max(((j, abs(actual.get(j, math.inf) - v)) for j, v in goal.items()), key=lambda e: e[1])
+                if error > ARRIVAL_TOLERANCE:
+                    print(f"        blocked: {joint} stopped {error:.3f} rad from {pose_name}")
+                    return MoveItErrorCodes.CONTROL_FAILED
         else:
             print(f"        failed: {ERROR_NAMES.get(code, code)}  (the reason is in the move_group terminal)")
         return code
@@ -154,7 +178,7 @@ class PickPlace(Benchmark):
         # attaching would be refused with START_STATE_IN_COLLISION.
         box = SolidPrimitive()
         box.type = SolidPrimitive.BOX
-        box.dimensions = [BLOCK_SIZE[0], BLOCK_SIZE[1], BLOCK_SIZE[2] - 0.01]
+        box.dimensions = [BLOCK_SIZE[0] + 2 * CARRY_MARGIN, BLOCK_SIZE[1] + 2 * CARRY_MARGIN, BLOCK_SIZE[2] - 0.01]
         pose = Pose()
         pose.position.x, pose.position.y, pose.position.z = BLOCK_XYZ[0], BLOCK_XYZ[1], BLOCK_XYZ[2] + 0.005
         attached.object.primitives = [box]
@@ -165,6 +189,7 @@ class PickPlace(Benchmark):
         scene.robot_state.attached_collision_objects = [attached]
         ok = self._apply(scene)
         print(f"        planner: block attached to {GRASP_LINK}" if ok else "        planner: attach FAILED")
+        return ok
 
     def planner_detach(self):
         """Tell MoveIt the block is no longer part of the arm.
@@ -190,15 +215,16 @@ class PickPlace(Benchmark):
         scene.world.collision_objects = [remove]
         ok = self._apply(scene) and ok
         print("        planner: block detached and forgotten" if ok else "        planner: detach FAILED")
+        return ok
 
 
 def run_step(node: PickPlace, step: str) -> int:
     if step == "attach":
         node.gazebo_attach()
-        return MoveItErrorCodes.SUCCESS
+        return MoveItErrorCodes.SUCCESS if node.planner_attach() else MoveItErrorCodes.FAILURE
     if step == "detach":
         node.gazebo_detach()
-        return MoveItErrorCodes.SUCCESS
+        return MoveItErrorCodes.SUCCESS if node.planner_detach() else MoveItErrorCodes.FAILURE
     kind, pose_name = (s.strip() for s in step.split(":", 1))
     return node.move(GROUPS[kind], pose_name)
 
@@ -221,7 +247,17 @@ def main(argv=None):
             if i < args.start_at:
                 continue
             print(f"[{i:2d}/{len(STEPS)}] {step}")
-            run_step(node, step)
+            # The previous action returns while the arm is still settling. Plan
+            # or attach now and the start state is already out of date.
+            settled, waited, joint, vel = node.wait_until_still(timeout=SETTLE_TIMEOUT)
+            if not settled:
+                print(f"STOPPED before step {i} ({step}): arm not still after {waited:.1f} s "
+                      f"({joint or 'no /joint_states received'} at {vel:.3f} rad/s)")
+                sys.exit(1)
+            code = run_step(node, step)
+            if code != MoveItErrorCodes.SUCCESS:
+                print(f"STOPPED at step {i} ({step}): {ERROR_NAMES.get(code, code)}")
+                sys.exit(1)
         print("done")
     finally:
         node.destroy_node()

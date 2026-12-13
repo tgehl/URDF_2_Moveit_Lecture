@@ -1,0 +1,18 @@
+[ 1/13] arm: home
+        ok  length=1.8688 rad  duration=0.70 s  points=8  plan=0.00 s
+[ 2/13] gripper: open
+        ok  length=0.0296 rad  duration=0.11 s  points=3  plan=0.00 s
+[ 3/13] arm: pick_hover
+        ok  length=1.4180 rad  duration=0.63 s  points=8  plan=0.00 s
+[ 4/13] arm: pick_grasp
+        ok  length=1.7281 rad  duration=0.75 s  points=9  plan=0.00 s
+[ 5/13] gripper: grab
+        ok  length=0.0417 rad  duration=0.13 s  points=3  plan=0.00 s
+[ 6/13] attach
+        Gazebo: block welded to the palm
+[ 7/13] arm: pick_hover
+        ok  length=1.7342 rad  duration=0.75 s  points=9  plan=0.00 s
+[ 8/13] arm: place_hover
+        ok  length=1.2107 rad  duration=0.70 s  points=8  plan=0.00 s
+        blocked: Revolute_1 stopped 0.968 rad from place_hover
+STOPPED at step 8 (arm: place_hover): CONTROL_FAILED

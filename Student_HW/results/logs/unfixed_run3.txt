@@ -1,0 +1,27 @@
+[ 1/13] arm: home
+        ok  length=2.0360 rad  duration=0.77 s  points=9  plan=0.00 s
+[ 2/13] gripper: open
+        ok  length=0.0000 rad  duration=0.00 s  points=1  plan=0.00 s
+[ 3/13] arm: pick_hover
+        ok  length=1.4082 rad  duration=0.62 s  points=8  plan=0.00 s
+[ 4/13] arm: pick_grasp
+        failed: CONTROL_FAILED  (the reason is in the move_group terminal)
+[ 5/13] gripper: grab
+        ok  length=0.0342 rad  duration=0.12 s  points=3  plan=0.00 s
+[ 6/13] attach
+        Gazebo: block welded to the palm
+[ 7/13] arm: pick_hover
+        ok  length=0.0133 rad  duration=0.07 s  points=2  plan=0.00 s
+[ 8/13] arm: place_hover
+        ok  length=1.2161 rad  duration=0.70 s  points=8  plan=0.00 s
+[ 9/13] arm: place_grasp
+        ok  length=2.1072 rad  duration=0.74 s  points=9  plan=0.00 s
+[10/13] detach
+        Gazebo: block released
+[11/13] gripper: open
+        ok  length=0.0336 rad  duration=0.12 s  points=3  plan=0.00 s
+[12/13] arm: retreat
+        failed: CONTROL_FAILED  (the reason is in the move_group terminal)
+[13/13] arm: home
+        ok  length=1.9678 rad  duration=0.77 s  points=9  plan=0.00 s
+done

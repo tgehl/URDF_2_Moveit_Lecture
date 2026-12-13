@@ -58,6 +58,47 @@
         <joint name="Revolute_4" value="1.06046"/>
         <joint name="Revolute_5" value="1.42070"/>
     </group_state>
+    <!-- Homework pick-and-place poses. Fingers are horizontal in all of them.
+         The place poses are the pick poses with Revolute_1 turned 70 degrees,
+         so tool0 is at the same height (0.12 m) at pick_grasp and place_grasp. -->
+    <group_state name="pick_hover" group="buzz_arm">
+        <joint name="Revolute_1" value="0.0065"/>
+        <joint name="Revolute_2" value="1.2067"/>
+        <joint name="Revolute_3" value="2.54"/>
+        <joint name="Revolute_4" value="2.5365"/>
+        <joint name="Revolute_5" value="1.5708"/>
+    </group_state>
+    <group_state name="pick_grasp" group="buzz_arm">
+        <joint name="Revolute_1" value="0.0065"/>
+        <joint name="Revolute_2" value="2.1092"/>
+        <joint name="Revolute_3" value="3.0413"/>
+        <joint name="Revolute_4" value="1.1327"/>
+        <joint name="Revolute_5" value="1.5708"/>
+    </group_state>
+    <group_state name="place_hover" group="buzz_arm">
+        <joint name="Revolute_1" value="1.2282"/>
+        <joint name="Revolute_2" value="1.2067"/>
+        <joint name="Revolute_3" value="2.54"/>
+        <joint name="Revolute_4" value="2.5365"/>
+        <joint name="Revolute_5" value="1.5708"/>
+    </group_state>
+    <group_state name="place_grasp" group="buzz_arm">
+        <joint name="Revolute_1" value="1.2282"/>
+        <joint name="Revolute_2" value="2.1092"/>
+        <joint name="Revolute_3" value="3.0413"/>
+        <joint name="Revolute_4" value="1.1327"/>
+        <joint name="Revolute_5" value="1.5708"/>
+    </group_state>
+    <group_state name="retreat" group="buzz_arm">
+        <joint name="Revolute_1" value="1.2282"/>
+        <joint name="Revolute_2" value="1.1961"/>
+        <joint name="Revolute_3" value="2.3305"/>
+        <joint name="Revolute_4" value="2.7566"/>
+        <joint name="Revolute_5" value="1.5708"/>
+    </group_state>
+    <group_state name="grab" group="gripper">
+        <joint name="Revolute_RFinger" value="0.04"/>
+    </group_state>
     <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
     <end_effector name="gripper_fingers" parent_link="tool0" group="gripper"/>
     <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
